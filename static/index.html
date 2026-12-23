@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#141813">
-  <title>GPTmail · Tüm kutuların. Tek özel alanın.</title>
-  <meta name="description" content="Bağımsız, açık kaynak e-posta çalışma alanı. Posta hesaplarını bağla, ChatGPT erişimini sen yönet.">
+  <title>GPTmail · Every inbox. One private workspace.</title>
+  <meta name="description" content="Connect your mailboxes in one private workspace and manage ChatGPT access, permissions and approvals.">
   <link rel="icon" type="image/png" href="/static/brand/gptmail-mark.png">
   <link rel="stylesheet" href="/static/app.css">
-  <script src="/static/app.js" defer></script>
+  <script src="/static/app.js?v=en1" defer></script>
 </head>
 <body>
   <div id="toast" role="status" aria-live="polite"></div>
   <section id="loginView" class="login-stage">
     <div class="login-card">
       <div class="identity"><img class="mark" src="/static/brand/gptmail-mark.png" alt=""><div><b>GPTmail</b><small>YOUR MAIL. YOUR RULES.</small></div></div>
-      <div class="eyebrow">SANA AİT BİR ÇALIŞMA ALANI</div>
-      <h1>Tüm kutuların.<br>Tek özel alanın.</h1>
-      <p>Posta hesaplarını bir araya getir.<br>ChatGPT erişimini, yetkileri ve onayları sen yönet.</p>
+      <div class="eyebrow">YOUR PRIVATE WORKSPACE</div>
+      <h1>Every inbox.<br>One private workspace.</h1>
+      <p>Bring your mailboxes together.<br>You control ChatGPT access, permissions and approvals.</p>
       <form id="loginForm">
-        <label for="adminPassword">Yönetici şifresi</label>
+        <label for="adminPassword">Admin password</label>
         <input id="adminPassword" name="password" type="password" required autocomplete="current-password" placeholder="••••••••••••">
-        <button class="primary wide" type="submit">Çalışma alanını aç <span>↗</span></button>
+        <button class="primary wide" type="submit">Open workspace <span>↗</span></button>
       </form>
-      <div class="footnote"><span class="status-dot"></span> Parola korumalı panel · Şifreli kimlik bilgileri</div>
-      <div class="login-footer"><a href="https://github.com/ozandikici/GPTmail" target="_blank" rel="noopener noreferrer">Açık kaynak / GitHub ↗</a><span>Bağımsız bir proje.</span></div>
+      <div class="footnote"><span class="status-dot"></span> Password-protected dashboard · Encrypted credentials</div>
+      <div class="login-footer"><a href="https://github.com/ozandikici/GPTmail" target="_blank" rel="noopener noreferrer">Open source on GitHub ↗</a><span>An independent project.</span></div>
     </div>
-    <div class="login-aside"><div class="aside-content"><div class="aside-label"><span class="status-dot"></span> BUILT AROUND YOU <span>01 / GPTmail</span></div><div class="brand-scene" aria-hidden="true"><div class="scene-line"></div><div class="provider-pill pill-one">Personal</div><div class="provider-pill pill-two">Work</div><div class="provider-pill pill-three">Your domain</div><div class="hero-mark"><img src="/static/brand/gptmail-mark.png" alt=""></div><div class="scene-caption">CONNECTED. ON YOUR TERMS.</div></div><h2>Less switching.<br><em>More control.</em></h2><p>Every inbox. One private workspace.</p><div class="aside-stat"><span>01</span> Hesaplarını bağla <span>02</span> Yetkileri belirle <span>03</span> Birlikte çalış</div></div></div>
+    <div class="login-aside"><div class="aside-content"><div class="aside-label"><span class="status-dot"></span> BUILT AROUND YOU <span>01 / GPTmail</span></div><div class="brand-scene" aria-hidden="true"><div class="scene-line"></div><div class="provider-pill pill-one">Personal</div><div class="provider-pill pill-two">Work</div><div class="provider-pill pill-three">Your domain</div><div class="hero-mark"><img src="/static/brand/gptmail-mark.png" alt=""></div><div class="scene-caption">CONNECTED. ON YOUR TERMS.</div></div><h2>Less switching.<br><em>More control.</em></h2><p>Every inbox. One private workspace.</p><div class="aside-stat"><span>01</span> Connect accounts <span>02</span> Set permissions <span>03</span> Work together</div></div></div>
   </section>
 
   <div id="workspace" class="workspace hidden">
@@ -35,55 +35,55 @@
       <div class="identity sidebar-brand"><img class="mark" src="/static/brand/gptmail-mark.png" alt=""><div><b>GPTmail</b><small>PRIVATE WORKSPACE</small></div></div>
       <div class="nav-caption">WORKSPACE</div>
       <nav id="nav">
-        <button type="button" data-page="inbox" class="nav-item active"><span class="nav-icon">▣</span> Posta kutusu</button>
-        <button type="button" data-page="accounts" class="nav-item"><span class="nav-icon">◎</span> Hesaplar</button>
-        <button type="button" data-page="permissions" class="nav-item"><span class="nav-icon">◇</span> MCP yetkileri</button>
-        <button type="button" data-page="approvals" class="nav-item"><span class="nav-icon">✓</span> Onay bekleyenler <span id="pendingCount" class="mini-count hidden">0</span></button>
-        <button type="button" data-page="connection" class="nav-item"><span class="nav-icon">⟷</span> ChatGPT bağlantısı</button>
-        <button type="button" data-page="activity" class="nav-item"><span class="nav-icon">◷</span> İşlem geçmişi</button>
+        <button type="button" data-page="inbox" class="nav-item active"><span class="nav-icon">▣</span> Inbox</button>
+        <button type="button" data-page="accounts" class="nav-item"><span class="nav-icon">◎</span> Accounts</button>
+        <button type="button" data-page="permissions" class="nav-item"><span class="nav-icon">◇</span> MCP permissions</button>
+        <button type="button" data-page="approvals" class="nav-item"><span class="nav-icon">✓</span> Pending approvals <span id="pendingCount" class="mini-count hidden">0</span></button>
+        <button type="button" data-page="connection" class="nav-item"><span class="nav-icon">⟷</span> Connect ChatGPT</button>
+        <button type="button" data-page="activity" class="nav-item"><span class="nav-icon">◷</span> Activity log</button>
       </nav>
-      <div class="sidebar-end"><div class="sidebar-note"><span class="status-dot"></span><span>Self-hosted / Private data</span></div><button id="logoutBtn" class="quiet" type="button">Oturumu kapat ↗</button></div>
+      <div class="sidebar-end"><div class="sidebar-note"><span class="status-dot"></span><span>Self-hosted / Private data</span></div><button id="logoutBtn" class="quiet" type="button">Sign out ↗</button></div>
     </aside>
-    <main class="main"><header class="topbar"><div><span class="eyebrow">YOUR MAIL. YOUR RULES.</span><h1 id="pageTitle">Posta kutusu</h1></div><div class="topbar-right"><div class="endpoint-chip"><span class="status-dot"></span><span id="accountCount">0 HESAP BAĞLI</span></div><img class="avatar" src="/static/brand/gptmail-mark.png" alt="GPTmail"></div></header>
+    <main class="main"><header class="topbar"><div><span class="eyebrow">YOUR MAIL. YOUR RULES.</span><h1 id="pageTitle">Inbox</h1></div><div class="topbar-right"><div class="endpoint-chip"><span class="status-dot"></span><span id="accountCount">0 ACCOUNTS CONNECTED</span></div><img class="avatar" src="/static/brand/gptmail-mark.png" alt="GPTmail"></div></header>
       <div class="content">
         <section id="page-inbox" class="page">
-          <div id="onboardingCard" class="onboarding hidden"><span class="onboarding-number">01</span><div><h2>İlk posta kutunla başla.</h2><p>Gmail, Microsoft veya IMAP destekleyen hesabını ekle. Her hesabın ChatGPT erişimini ayrı yönet.</p></div><button id="addFirstAccount" class="primary" type="button">Hesap bağla ↗</button></div>
-          <div class="section-header"><div><h2>Mesajlar</h2><p>Okuma işlemi mesajları otomatik olarak okundu işaretlemez.</p></div><button id="composeToggle" class="primary" type="button">+ Yeni e-posta</button></div>
-          <div class="panel inbox-controls"><select id="inboxAccount" aria-label="Posta hesabı"><option value="">Hesap seç</option></select><select id="inboxFolder" aria-label="Klasör"><option>INBOX</option></select><input id="searchQuery" placeholder="Mail içeriğinde ara..." aria-label="Mesaj ara"><button id="searchBtn" class="secondary">Ara</button><button id="refreshInbox" class="secondary">Yenile</button></div>
-          <div id="composePanel" class="panel form-panel hidden"><div class="form-heading"><h3>Yeni e-posta</h3><button id="closeCompose" class="quiet">Kapat ×</button></div><form id="composeForm"><label>Alıcı (virgülle ayırabilirsin)<input name="to" type="text" required placeholder="example@company.com"></label><label>Konu<input name="subject" maxlength="500" required></label><label>Mesaj<textarea name="body" rows="7" required></textarea></label><button class="primary" type="submit">SMTP ile gönder</button></form></div>
-          <div class="inbox-grid"><div class="panel message-list"><div id="messagesList" class="empty">Hesap seçerek mesajlarını listeleyebilirsin.</div></div><div class="panel message-detail"><div id="messageDetail" class="empty">Bir mesaj seçtiğinde burada görüntülenecek.</div></div></div>
+          <div id="onboardingCard" class="onboarding hidden"><span class="onboarding-number">01</span><div><h2>Connect your first mailbox</h2><p>Add a Gmail, Microsoft or IMAP account. You can manage ChatGPT access separately for each account.</p></div><button id="addFirstAccount" class="primary" type="button">Connect account ↗</button></div>
+          <div class="section-header"><div><h2>Messages</h2><p>Opening a message here leaves its read status unchanged.</p></div><button id="composeToggle" class="primary" type="button">+ New email</button></div>
+          <div class="panel inbox-controls"><select id="inboxAccount" aria-label="Mail account"><option value="">Select account</option></select><select id="inboxFolder" aria-label="Folder"><option>INBOX</option></select><input id="searchQuery" placeholder="Search email…" aria-label="Search messages"><button id="searchBtn" class="secondary">Search</button><button id="refreshInbox" class="secondary">Refresh</button></div>
+          <div id="composePanel" class="panel form-panel hidden"><div class="form-heading"><h3>New email</h3><button id="closeCompose" class="quiet">Close ×</button></div><form id="composeForm"><label>To (separate addresses with commas)<input name="to" type="text" required placeholder="example@company.com"></label><label>Subject<input name="subject" maxlength="500" required></label><label>Message<textarea name="body" rows="7" required></textarea></label><button class="primary" type="submit">Send via SMTP</button></form></div>
+          <div class="inbox-grid"><div class="panel message-list"><div id="messagesList" class="empty">Select an account to see your messages.</div></div><div class="panel message-detail"><div id="messageDetail" class="empty">Select a message to read it here.</div></div></div>
         </section>
 
-        <section id="page-accounts" class="page hidden"><div class="section-header"><div><h2>Farklı hesaplar. Aynı çalışma alanı.</h2><p>Birden fazla sağlayıcı ve posta kutusu ekle. Bağlantı yöntemini aşağıdan seç.</p></div><span class="tag">SANA AİT</span></div>
+        <section id="page-accounts" class="page hidden"><div class="section-header"><div><h2>All your accounts in one workspace</h2><p>Choose a connection method for each mailbox you want to add.</p></div><span class="tag">YOUR ACCOUNTS</span></div>
           <div id="providerCards" class="provider-grid"></div>
-          <div id="oauthConnectPanel" class="panel form-panel hidden"><div class="form-heading"><h3 id="oauthProviderTitle">OAuth ile bağlan</h3><button id="closeOAuth" class="quiet" type="button">Kapat ×</button></div><p id="oauthProviderNote" class="muted"></p><div id="oauthSetup" class="info-block hidden"><b>Sağlayıcı uygulaması kurulmalı</b><p id="oauthMissing"></p><div class="copyline"><code id="oauthRedirect"></code></div><a href="https://github.com/ozandikici/GPTmail/blob/main/docs/provider-oauth.md" target="_blank" rel="noopener noreferrer">Kurulum rehberini aç ↗</a></div><form id="oauthConnectForm" class="oauth-form"><label>Hesap adı<input name="name" placeholder="Kişisel / İş"></label><label>E-posta adresi<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><button class="primary" type="submit">Sağlayıcıya git ve bağla ↗</button></form></div>
-          <div class="two-col"><div id="imapPanel" class="panel form-panel"><div class="form-heading"><h3>IMAP / SMTP hesabı</h3><span>ŞİFRELİ BAĞLANTI</span></div><p class="muted">Uygulama şifresi veya sunucunun desteklediği posta şifresiyle bağlan. Doğrulamadan kaydetmeyiz.</p>
-            <label class="preset-label">Sağlayıcı ayarları<select id="providerPreset"><option value="custom">Özel alan adı / Diğer IMAP</option><option value="icloud">iCloud Mail</option><option value="yahoo">Yahoo Mail</option><option value="zoho">Zoho Mail</option><option value="fastmail">Fastmail</option><option value="gmail">Gmail · uygulama şifresi</option></select></label><p id="providerHint" class="provider-hint">Posta hizmetinin verdiği IMAP ve SMTP adreslerini kullan.</p>
+          <div id="oauthConnectPanel" class="panel form-panel hidden"><div class="form-heading"><h3 id="oauthProviderTitle">Connect with OAuth</h3><button id="closeOAuth" class="quiet" type="button">Close ×</button></div><p id="oauthProviderNote" class="muted"></p><div id="oauthSetup" class="info-block hidden"><b>Provider setup required</b><p id="oauthMissing"></p><div class="copyline"><code id="oauthRedirect"></code></div><a href="https://github.com/ozandikici/GPTmail/blob/main/docs/provider-oauth.md" target="_blank" rel="noopener noreferrer">Open setup guide ↗</a></div><form id="oauthConnectForm" class="oauth-form"><label>Account name<input name="name" placeholder="Personal / Work"></label><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><button class="primary" type="submit">Continue to provider ↗</button></form></div>
+          <div class="two-col"><div id="imapPanel" class="panel form-panel"><div class="form-heading"><h3>IMAP / SMTP account</h3><span>ENCRYPTED CONNECTION</span></div><p class="muted">Use an app password or a password your mail server accepts. GPTmail verifies the connection before saving it.</p>
+            <label class="preset-label">Provider settings<select id="providerPreset"><option value="custom">Custom domain / Other IMAP</option><option value="icloud">iCloud Mail</option><option value="yahoo">Yahoo Mail</option><option value="zoho">Zoho Mail</option><option value="fastmail">Fastmail</option><option value="gmail">Gmail · App password</option></select></label><p id="providerHint" class="provider-hint">Use the IMAP and SMTP addresses from your email provider.</p>
             <form id="accountForm" class="account-form"><input type="hidden" name="account_id" value="">
-              <label>Hesap adı<input name="name" required placeholder="İş e-postası"></label><label>E-posta adresi<input name="email" type="email" required placeholder="you@domain.com"></label>
-              <div class="form-heading slim"><h4>IMAP — Gelen posta</h4><span>SSL / TLS</span></div>
-              <label>Sunucu<input name="imap_host" required placeholder="imap.domain.com"></label><label>Port<input name="imap_port" type="number" value="993" min="1" max="65535" required></label>
-              <label>Kullanıcı adı<input name="username" required placeholder="you@domain.com"></label><label>IMAP şifresi / uygulama şifresi<input name="password" type="password" autocomplete="new-password" required placeholder="Düzenlemede boş bırakırsan değişmez"></label>
-              <div class="form-heading slim"><h4>SMTP — Giden posta (isteğe bağlı)</h4><span>465 SSL / 587 STARTTLS</span></div>
-              <label>SMTP sunucusu<input name="smtp_host" placeholder="smtp.domain.com"></label><label>Port<input name="smtp_port" type="number" value="465" min="1" max="65535"></label>
-              <label>SMTP kullanıcı adı<input name="smtp_username" placeholder="Boşsa IMAP kullanıcısı"></label><label>SMTP şifresi<input name="smtp_password" type="password" autocomplete="new-password" placeholder="Boşsa IMAP şifresi"></label>
-              <button class="primary wide" type="submit">Bağlantıyı doğrula ve kaydet</button><button id="cancelAccountEdit" class="secondary wide hidden" type="button">Düzenlemeyi iptal et</button>
+              <label>Account name<input name="name" required placeholder="Work email"></label><label>Email address<input name="email" type="email" required placeholder="you@domain.com"></label>
+              <div class="form-heading slim"><h4>IMAP — Incoming mail</h4><span>SSL / TLS</span></div>
+              <label>Server<input name="imap_host" required placeholder="imap.domain.com"></label><label>Port<input name="imap_port" type="number" value="993" min="1" max="65535" required></label>
+              <label>Username<input name="username" required placeholder="you@domain.com"></label><label>IMAP password or app password<input name="password" type="password" autocomplete="new-password" required placeholder="Leave blank to keep the current password"></label>
+              <div class="form-heading slim"><h4>SMTP — Outgoing mail (optional)</h4><span>465 SSL / 587 STARTTLS</span></div>
+              <label>SMTP server<input name="smtp_host" placeholder="smtp.domain.com"></label><label>Port<input name="smtp_port" type="number" value="465" min="1" max="65535"></label>
+              <label>SMTP username<input name="smtp_username" placeholder="Defaults to IMAP username"></label><label>SMTP password<input name="smtp_password" type="password" autocomplete="new-password" placeholder="Defaults to IMAP password"></label>
+              <button class="primary wide" type="submit">Verify and save</button><button id="cancelAccountEdit" class="secondary wide hidden" type="button">Cancel edits</button>
             </form>
-          </div><div><div class="panel form-panel"><h3>Bağlı hesapların</h3><div id="accountList" class="account-list empty">İlk hesabın burada görünecek.</div></div><div class="info-block"><b>Hangi hesaplar bağlanabilir?</b><p>Gmail ve Microsoft için OAuth; iCloud, Yahoo, Fastmail, Zoho ve özel alan adları için sağlayıcının desteklediği IMAP / SMTP bağlantısı.</p><p>IMAP erişimi, uygulama şifresi veya uygun abonelik gerekebilir. Zoho sunucuları hesap bölgesine göre değişir.</p></div><div class="info-block"><b>Proton Mail ve Tuta</b><p>Her hizmet doğrudan IMAP sunmaz. Proton Mail Bridge yerel bir bilgisayar gerektirir; bu Vercel dağıtımına doğrudan bağlanamaz. Tuta IMAP desteklemez.</p></div></div></div>
+          </div><div><div class="panel form-panel"><h3>Connected accounts</h3><div id="accountList" class="account-list empty">Your first account will appear here.</div></div><div class="info-block"><b>Which accounts can I connect?</b><p>Use OAuth for Gmail and Microsoft. For iCloud, Yahoo, Fastmail, Zoho and custom domains, use your provider’s IMAP and SMTP settings.</p><p>You may need to enable IMAP, create an app password or change your subscription. Zoho servers vary by region.</p></div><div class="info-block"><b>Proton Mail and Tuta</b><p>Proton Mail requires a local Bridge installation. This dashboard cannot connect to it directly. Tuta does not support IMAP.</p></div></div></div>
         </section>
 
-        <section id="page-permissions" class="page hidden"><div class="section-header"><div><h2>ChatGPT ne yapabilsin?</h2><p>Her MCP yetkisini ayrı ayrı açıp kapat. Değişiklikler sunucuda hemen uygulanır.</p></div><span class="tag amber">Varsayılan: salt okunur</span></div>
-          <div class="panel form-panel"><div class="presets"><button id="presetRead" class="secondary">Salt okunur</button><button id="presetAll" class="secondary">Tüm araçları aç</button><span>Onay seçenekleri ayrı kontrol edilir.</span></div><div id="permissionList" class="permissions-list"></div><div class="permission-footer"><p>Gönderme onayı kapatılırsa ChatGPT, etkin yetkilerle e-postayı doğrudan gönderebilir.</p><button id="savePermissions" class="primary">Yetkileri kaydet</button></div></div>
+        <section id="page-permissions" class="page hidden"><div class="section-header"><div><h2>What can ChatGPT do?</h2><p>Turn individual MCP permissions on or off. Changes take effect as soon as you save them.</p></div><span class="tag amber">Default access is read-only</span></div>
+          <div class="panel form-panel"><div class="presets"><button id="presetRead" class="secondary">Read only</button><button id="presetAll" class="secondary">Enable all tools</button><span>Manage approvals separately.</span></div><div id="permissionList" class="permissions-list"></div><div class="permission-footer"><p>If you turn off send approval, ChatGPT can send email without asking you first when the relevant tools are enabled.</p><button id="savePermissions" class="primary">Save permissions</button></div></div>
         </section>
 
-        <section id="page-approvals" class="page hidden"><div class="section-header"><div><h2>Bekleyen işlemler</h2><p>Mail gönderme ve silme taleplerini burada inceleyerek onaylayabilirsin.</p></div><button id="refreshApprovals" class="secondary">Yenile</button></div><div id="approvalList" class="approval-list"></div><div class="info-block">Onay bekleyen talepler 7 gün sonra otomatik sona erer. Reddettiğin işlem gerçekleştirilmez.</div></section>
+        <section id="page-approvals" class="page hidden"><div class="section-header"><div><h2>Pending requests</h2><p>Review requests to send email or move messages to Trash.</p></div><button id="refreshApprovals" class="secondary">Refresh</button></div><div id="approvalList" class="approval-list"></div><div class="info-block">Pending requests expire after 7 days. Rejected requests have no effect on your mailbox.</div></section>
 
-        <section id="page-connection" class="page hidden"><div class="section-header"><div><h2>ChatGPT MCP bağlantısı</h2><p>OAuth ile bağlan; IMAP/SMTP şifreleri ChatGPT'ye aktarılmaz.</p></div><span class="tag">OAuth 2.1 + PKCE</span></div>
-          <div class="panel form-panel"><h3>Uzak MCP sunucu adresi</h3><div class="copyline"><code id="mcpUrl">Bağlantı hazırlanıyor...</code><button id="copyUrl" class="secondary">Kopyala</button></div><div class="steps"><div><span>01</span><p>ChatGPT'de <b>Ayarlar → Plugins</b> bölümünden yeni bir özel MCP bağlantısı ekle.</p></div><div><span>02</span><p>Yukarıdaki HTTPS adresini sunucu URL'si olarak gir ve OAuth bağlantısını başlat.</p></div><div><span>03</span><p>Açılan GPTmail yetkilendirme sayfasında yönetici şifrenle onayla.</p></div><div><span>04</span><p>ChatGPT'ye “GPTmail'deki son 10 e-postamı özetle” diye sor.</p></div></div><button id="revokeConnections" class="danger-outline">Tüm MCP bağlantılarını geçersiz kıl</button></div>
-          <div class="info-block"><b>Önemli</b><p>Bu adres çalışır bir Vercel dağıtımına ait olmalıdır. Geliştirme ortamının localhost adresi ChatGPT'nin bulut sunucularından erişilebilir değildir. ChatGPT tarafında özel eklenti ekleme desteği hesap/çalışma alanına göre değişebilir.</p></div>
+        <section id="page-connection" class="page hidden"><div class="section-header"><div><h2>Connect ChatGPT via MCP</h2><p>OAuth lets you connect without sharing your IMAP or SMTP passwords with ChatGPT.</p></div><span class="tag">OAuth 2.1 + PKCE</span></div>
+          <div class="panel form-panel"><h3>Remote MCP server URL</h3><div class="copyline"><code id="mcpUrl">Preparing connection…</code><button id="copyUrl" class="secondary">Copy</button></div><div class="steps"><div><span>01</span><p>In ChatGPT, go to <b>Settings → Plugins</b> and add a custom MCP connection.</p></div><div><span>02</span><p>Enter the HTTPS address above as the server URL and start OAuth authorization.</p></div><div><span>03</span><p>Enter your admin password on the GPTmail authorization page to approve the connection.</p></div><div><span>04</span><p>Ask ChatGPT, “Summarize my 10 most recent emails in GPTmail.”</p></div></div><button id="revokeConnections" class="danger-outline">Revoke all MCP connections</button></div>
+          <div class="info-block"><b>Important</b><p>ChatGPT needs a publicly accessible HTTPS address. It cannot reach localhost. Support for custom plugins depends on your account and workspace settings.</p></div>
         </section>
 
-        <section id="page-activity" class="page hidden"><div class="section-header"><div><h2>İşlem geçmişi</h2><p>İşlem türleri kaydedilir, e-posta gövdeleri veya parolalar kaydedilmez.</p></div><span class="tag">Son 80 kayıt</span></div><div id="auditList" class="panel audit-list"></div></section>
+        <section id="page-activity" class="page hidden"><div class="section-header"><div><h2>Activity log</h2><p>The log records actions without storing message bodies or passwords.</p></div><span class="tag">Last 80 entries</span></div><div id="auditList" class="panel audit-list"></div></section>
       </div>
     </main>
   </div>
