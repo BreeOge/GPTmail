@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!app.py
+!gptmail/
+!static/
+!scripts/make_secrets.py
+**/__pycache__

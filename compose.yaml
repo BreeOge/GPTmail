@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GPTMAIL_REDIS_URL: redis://db:6379/0
+    ports:
+      - "127.0.0.1:18765:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [default, storage]
+  db:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: unless-stopped
+    volumes:
+      - data:/data
+    networks: [storage]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+networks:
+  storage:
+    internal: true
+volumes:
+  data:

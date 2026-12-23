@@ -6,6 +6,7 @@ are encrypted before being written to the database.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import json
 import os
 import secrets
@@ -20,7 +21,20 @@ class RedisError(RuntimeError):
     pass
 
 
+@lru_cache(maxsize=1)
+def _redis_client(url):
+    from redis import Redis
+    return Redis.from_url(url, decode_responses=True, socket_timeout=10, socket_connect_timeout=5)
+
+
 def redis_cmd(*args):
+    if url := os.getenv('GPTMAIL_REDIS_URL'):
+        from redis.exceptions import RedisError as ClientError
+        try:
+            return _redis_client(url).execute_command(*args)
+        except ClientError as exc:
+            raise RedisError('Redis operation failed.') from exc
+
     url = must_env('UPSTASH_REDIS_REST_URL').rstrip('/')
     token = must_env('UPSTASH_REDIS_REST_TOKEN')
     if not url.startswith('https://'):
